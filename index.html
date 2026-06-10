@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zyone Beauty</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:#080808; --deep:#0f0f0f; --card:#141414; --card2:#1a1a1a;
+  --gold:#C8A84B; --gold2:#E5C96A; --gold3:#8a6f2e; --goldglow:rgba(200,168,75,0.18);
+  --white:#f7f2e8; --grey:#777; --border:rgba(200,168,75,0.18); --red:#e84545;
+  --radius:6px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+
+/* ── ANNOUNCEMENT BAR ── */
+.announce{background:linear-gradient(90deg,var(--gold3),var(--gold),var(--gold2),var(--gold),var(--gold3));background-size:200%;animation:shimmer 3s linear infinite;text-align:center;padding:.45rem 1rem;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--black);}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+
+/* ── HEADER ── */
+header{position:sticky;top:0;z-index:900;background:rgba(8,8,8,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.header-inner{max-width:1400px;margin:0 auto;padding:.85rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.logo{display:flex;flex-direction:column;line-height:1;}
+.logo-main{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:.04em;}
+.logo-sub{font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold3);margin-top:1px;}
+.header-search{flex:1;max-width:480px;position:relative;}
+.header-search input{width:100%;background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);color:var(--white);padding:.6rem 2.8rem .6rem 1rem;font-family:'Inter',sans-serif;font-size:.85rem;outline:none;transition:border-color .3s;}
+.header-search input:focus{border-color:var(--gold);}
+.header-search input::placeholder{color:var(--grey);}
+.search-icon{position:absolute;right:.8rem;top:50%;transform:translateY(-50%);color:var(--grey);font-size:.9rem;pointer-events:none;}
+.header-actions{display:flex;align-items:center;gap:.7rem;}
+.icon-btn{background:none;border:1px solid var(--border);color:var(--white);padding:.55rem .9rem;border-radius:var(--radius);cursor:pointer;font-size:.8rem;transition:all .25s;white-space:nowrap;font-family:'Inter',sans-serif;}
+.icon-btn:hover{border-color:var(--gold);color:var(--gold);}
+.cart-btn-main{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--black);border:none;padding:.6rem 1.2rem;border-radius:var(--radius);cursor:pointer;font-weight:700;font-size:.82rem;font-family:'Inter',sans-serif;transition:all .3s;position:relative;white-space:nowrap;}
+.cart-btn-main:hover{box-shadow:0 0 20px var(--goldglow);transform:translateY(-1px);}
+.badge{position:absolute;top:-7px;right:-7px;background:var(--red);color:#fff;width:18px;height:18px;border-radius:50%;font-size:.62rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+
+/* ── CATEGORY NAV ── */
+.cat-nav{background:var(--deep);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;}
+.cat-nav::-webkit-scrollbar{display:none;}
+.cat-nav-inner{max-width:1400px;margin:0 auto;padding:.5rem 1.5rem;display:flex;gap:.5rem;white-space:nowrap;}
+.cat-pill{background:none;border:1px solid var(--border);color:var(--grey);padding:.38rem 1rem;border-radius:30px;cursor:pointer;font-size:.75rem;font-family:'Inter',sans-serif;transition:all .25s;letter-spacing:.05em;}
+.cat-pill:hover,.cat-pill.active{background:var(--gold);border-color:var(--gold);color:var(--black);font-weight:600;}
+
+/* ── GLOBAL BG CANVAS ── */
+#bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+body{background:#080808;color:var(--white);font-family:'Inter',sans-serif;overflow-x:hidden;}
+
+/* ensure all content is above canvas */
+.announce,header,nav,.cat-nav,.main-wrap,.site-footer,.float-admin,.toast{position:relative;z-index:2;}
+header{z-index:900!important;}
+.cart-drawer,.drawer-overlay,.modal-overlay,.register-modal,.admin-wrap,.pass-modal{z-index:1500;}
+
+/* semi-transparent cards so bg glow shows through */
+.p-card{background:rgba(18,14,4,0.80);backdrop-filter:blur(4px);}
+.sidebar{background:rgba(18,14,4,0.88);backdrop-filter:blur(6px);}
+.cat-nav{background:rgba(12,9,2,0.92)!important;}
+header{background:rgba(8,6,1,.97)!important;}
+
+/* ── HERO BANNER ── */
+.hero{position:relative;background:transparent;min-height:420px;display:flex;align-items:center;}
+.hero-content{position:relative;z-index:2;max-width:1400px;margin:0 auto;padding:2.5rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;width:100%;}
+.hero-text{}
+.hero-eyebrow{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:900;line-height:1.05;margin-bottom:1rem;}
+.hero-title span{background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-desc{color:var(--grey);font-size:.9rem;line-height:1.7;max-width:480px;margin-bottom:1.5rem;}
+.hero-stats{display:flex;gap:2rem;}
+.stat{text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--gold);}
+.stat-label{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--grey);}
+.hero-visual{display:flex;gap:1rem;flex-wrap:wrap;justify-content:flex-end;}
+.hero-zyone-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;animation:logoFloat 4s ease-in-out infinite;}
+@keyframes logoFloat{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-12px) rotate(2deg)}50%{transform:translateY(-18px) rotate(0deg)}75%{transform:translateY(-10px) rotate(-2deg)}}
+.big-lotus{filter:drop-shadow(0 0 18px rgba(200,168,75,.55)) drop-shadow(0 0 6px rgba(200,168,75,.3));animation:lotusGlow 3s ease-in-out infinite;}
+@keyframes lotusGlow{0%,100%{filter:drop-shadow(0 0 14px rgba(200,168,75,.4)) drop-shadow(0 0 4px rgba(200,168,75,.2))}50%{filter:drop-shadow(0 0 28px rgba(229,201,106,.7)) drop-shadow(0 0 10px rgba(200,168,75,.5))}}
+.hero-zyone-name{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;letter-spacing:.4em;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-top:.5rem;}
+.hero-zyone-tag{font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold3);margin-top:.2rem;}
+.zyone-logo-svg{animation:logoSpin 12s linear infinite;filter:drop-shadow(0 0 4px rgba(200,168,75,.4));}
+@keyframes logoSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+
+/* ── MAIN LAYOUT ── */
+.main-wrap{max-width:1400px;margin:0 auto;padding:1.5rem;}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:1.5rem;align-items:start;}
+
+/* ── SIDEBAR FILTERS ── */
+.sidebar{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;position:sticky;top:130px;}
+.sidebar h4{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;padding-bottom:.5rem;border-bottom:1px solid var(--border);}
+.filter-group{margin-bottom:1.2rem;}
+.filter-label{font-size:.78rem;color:var(--grey);margin-bottom:.5rem;}
+.filter-options{display:flex;flex-direction:column;gap:.3rem;}
+.filter-opt{display:flex;align-items:center;gap:.5rem;cursor:pointer;padding:.3rem .4rem;border-radius:4px;transition:background .2s;}
+.filter-opt:hover{background:var(--card2);}
+.filter-opt input{accent-color:var(--gold);}
+.filter-opt span{font-size:.8rem;color:var(--grey);}
+.filter-opt span.count{margin-left:auto;font-size:.68rem;background:var(--card2);padding:.1rem .4rem;border-radius:10px;}
+.price-range{display:flex;gap:.5rem;align-items:center;}
+.price-input{flex:1;background:var(--card2);border:1px solid var(--border);border-radius:4px;color:var(--white);padding:.4rem .6rem;font-size:.78rem;font-family:'Inter',sans-serif;outline:none;width:100%;}
+.price-input:focus{border-color:var(--gold);}
+
+/* ── PRODUCTS AREA ── */
+.products-area{}
+.products-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;}
+.products-count{font-size:.8rem;color:var(--grey);}
+.products-count strong{color:var(--white);}
+.sort-select{background:var(--card);border:1px solid var(--border);color:var(--white);padding:.45rem .8rem;border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:.78rem;outline:none;cursor:pointer;}
+.sort-select:focus{border-color:var(--gold);}
+
+/* ── PRODUCT GRID ── */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:1rem;}
+
+/* ── PRODUCT CARD ── */
+.p-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;position:relative;transition:border-color .35s,box-shadow .35s;animation:cardDrift ease-in-out infinite;}
+@keyframes cardDrift{
+  0%  {transform:translateY(0px) rotate(0deg);}
+  25% {transform:translateY(-6px) rotate(.4deg);}
+  50% {transform:translateY(-10px) rotate(0deg);}
+  75% {transform:translateY(-5px) rotate(-.4deg);}
+  100%{transform:translateY(0px) rotate(0deg);}
+}
+.p-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,168,75,.06) 0%,transparent 60%);opacity:0;transition:opacity .35s;z-index:0;}
+.p-card:hover::before{opacity:1;}
+.p-card:hover{border-color:var(--gold);box-shadow:0 16px 40px rgba(200,168,75,.22),0 0 0 1px rgba(200,168,75,.15);animation-play-state:paused;transform:translateY(-14px) scale(1.03)!important;}
+.p-card>*{position:relative;z-index:1;}
+.p-card-img{width:100%;height:180px;background:linear-gradient(135deg,#181408,#1f1a0a);display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;overflow:hidden;}
+.p-card-img img{width:100%;height:100%;object-fit:cover;}
+.p-card-img .no-img{font-size:3.5rem;}
+.p-badge{position:absolute;top:8px;left:8px;font-size:.6rem;font-weight:700;padding:.2rem .55rem;border-radius:3px;letter-spacing:.08em;text-transform:uppercase;z-index:1;}
+.badge-novo{background:var(--gold);color:var(--black);}
+.badge-oferta{background:var(--red);color:#fff;}
+.badge-top{background:#7c3aed;color:#fff;}
+.badge-esgotado{background:#444;color:#888;}
+.p-card-info{padding:.8rem;}
+.p-cat{font-size:.62rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.3rem;}
+.p-name{font-size:.88rem;font-weight:600;line-height:1.3;margin-bottom:.3rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.p-ml{font-size:.7rem;color:var(--grey);margin-bottom:.5rem;}
+.p-footer{display:flex;align-items:center;justify-content:space-between;gap:.4rem;}
+.p-price{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold);}
+.p-price-old{font-size:.7rem;color:var(--grey);text-decoration:line-through;display:block;}
+.add-btn{background:none;border:1px solid var(--gold);color:var(--gold);width:30px;height:30px;border-radius:4px;cursor:pointer;font-size:1.1rem;transition:all .25s;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.add-btn:hover{background:var(--gold);color:var(--black);}
+.add-btn.added{background:var(--gold);color:var(--black);}
+
+/* ── LOAD MORE ── */
+.load-more-wrap{text-align:center;margin-top:2rem;}
+.load-more-btn{background:none;border:1px solid var(--gold);color:var(--gold);padding:.7rem 2.5rem;border-radius:var(--radius);cursor:pointer;font-family:'Inter',sans-serif;font-size:.85rem;letter-spacing:.1em;transition:all .3s;}
+.load-more-btn:hover{background:var(--gold);color:var(--black);}
+
+/* ── PRODUCT MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:1500;display:none;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.product-modal{background:var(--deep);border:1px solid var(--gold);border-radius:8px;width:100%;max-width:820px;max-height:90vh;overflow-y:auto;position:relative;animation:modalIn .3s ease;}
+@keyframes modalIn{from{transform:scale(.93);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-close{position:absolute;top:1rem;right:1rem;background:var(--card2);border:1px solid var(--border);color:var(--white);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;z-index:10;transition:all .25s;}
+.modal-close:hover{background:var(--gold);color:var(--black);border-color:var(--gold);}
+.modal-body{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.modal-img-side{background:linear-gradient(135deg,#181408,#1f1a0a);display:flex;align-items:center;justify-content:center;min-height:380px;border-radius:8px 0 0 8px;overflow:hidden;position:relative;}
+.modal-img-side img{width:100%;height:100%;object-fit:cover;}
+.modal-img-side .modal-big-emoji{font-size:7rem;}
+.modal-info-side{padding:2rem;}
+.modal-cat{font-size:.68rem;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.5rem;}
+.modal-name{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;line-height:1.2;margin-bottom:.4rem;}
+.modal-ml{font-size:.8rem;color:var(--grey);margin-bottom.8rem;}
+.modal-stars{color:var(--gold);font-size:.9rem;margin:.4rem 0;}
+.modal-price-wrap{margin:.8rem 0 1rem;}
+.modal-price{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold);}
+.modal-price-old{font-size:.85rem;color:var(--grey);text-decoration:line-through;margin-left:.5rem;}
+.modal-desc{font-size:.85rem;color:var(--grey);line-height:1.8;margin-bottom:1rem;border-top:1px solid var(--border);padding-top:1rem;}
+.modal-section-title{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;margin-top:1rem;}
+.modal-instructions{font-size:.82rem;color:var(--grey);line-height:1.8;}
+.modal-instructions li{margin-bottom:.3rem;padding-left:.5rem;}
+.modal-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem;}
+.modal-tag{font-size:.68rem;border:1px solid var(--border);color:var(--grey);padding:.25rem .6rem;border-radius:20px;}
+.modal-add-btn{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--black);border:none;padding:.85rem;border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;margin-top:1.2rem;transition:all .3s;letter-spacing:.05em;}
+.modal-add-btn:hover{box-shadow:0 0 25px var(--goldglow);}
+
+/* ── CART DRAWER ── */
+.cart-drawer{position:fixed;top:0;right:-480px;width:100%;max-width:440px;height:100vh;background:var(--deep);border-left:1px solid var(--border);z-index:2000;transition:right .4s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;}
+.cart-drawer.open{right:0;}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1999;display:none;}
+.drawer-overlay.open{display:block;}
+.drawer-head{padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.drawer-head h3{font-family:'Playfair Display',serif;font-size:1.3rem;}
+.drawer-items{flex:1;overflow-y:auto;padding:1rem 1.5rem;}
+.empty-cart{text-align:center;padding:3rem 0;color:var(--grey);}
+.empty-cart span{font-size:3rem;display:block;margin-bottom:.8rem;}
+.cart-item{display:flex;gap:.8rem;padding:.9rem 0;border-bottom:1px solid var(--border);align-items:center;}
+.ci-emoji{font-size:2.2rem;width:55px;height:55px;background:var(--card);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;}
+.ci-emoji img{width:100%;height:100%;object-fit:cover;}
+.ci-info{flex:1;min-width:0;}
+.ci-name{font-size:.82rem;font-weight:600;margin-bottom:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ci-price{color:var(--gold);font-size:.82rem;}
+.ci-qty{display:flex;align-items:center;gap:.4rem;margin-top:.4rem;}
+.cq-btn{background:var(--card2);border:1px solid var(--border);color:var(--white);width:22px;height:22px;border-radius:3px;cursor:pointer;font-size:.9rem;transition:all .2s;display:flex;align-items:center;justify-content:center;}
+.cq-btn:hover{background:var(--gold);color:var(--black);border-color:var(--gold);}
+.cq-n{font-size:.8rem;min-width:20px;text-align:center;}
+.ci-del{background:none;border:none;color:#666;cursor:pointer;font-size:1rem;transition:color .2s;flex-shrink:0;}
+.ci-del:hover{color:var(--red);}
+.drawer-foot{padding:1.2rem 1.5rem;border-top:1px solid var(--border);}
+.drawer-total{display:flex;justify-content:space-between;margin-bottom:1rem;font-size:1rem;}
+.drawer-total strong{color:var(--gold);font-family:'Playfair Display',serif;font-size:1.3rem;}
+.btn-checkout{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--black);border:none;padding:.85rem;border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .3s;letter-spacing:.05em;}
+.btn-checkout:hover{box-shadow:0 0 20px var(--goldglow);}
+
+/* ── REGISTER MODAL ── */
+.register-modal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:3000;display:none;align-items:center;justify-content:center;padding:1rem;}
+.register-modal.open{display:flex;}
+.register-box{background:var(--deep);border:1px solid var(--gold);border-radius:8px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;padding:2.2rem;position:relative;animation:modalIn .3s ease;}
+.reg-title{font-family:'Playfair Display',serif;font-size:1.7rem;margin-bottom:.3rem;}
+.reg-sub{color:var(--grey);font-size:.82rem;margin-bottom:1.8rem;}
+.reg-steps{display:flex;gap:0;margin-bottom:1.8rem;}
+.reg-step{flex:1;text-align:center;padding:.5rem;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);border-bottom:2px solid var(--border);transition:all .3s;}
+.reg-step.active{color:var(--gold);border-color:var(--gold);}
+.reg-step.done{color:var(--gold3);border-color:var(--gold3);}
+.form-step{display:none;}
+.form-step.active{display:block;}
+.fg{margin-bottom:1rem;}
+.fg label{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.38rem;}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);color:var(--white);padding:.7rem .9rem;font-family:'Inter',sans-serif;font-size:.87rem;outline:none;transition:border-color .3s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--grey);}
+.fg select option{background:var(--card);}
+.fg textarea{resize:vertical;min-height:70px;}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.btn-next{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--black);border:none;padding:.82rem;border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .3s;margin-top:.5rem;}
+.btn-next:hover{box-shadow:0 0 20px var(--goldglow);}
+.btn-back{background:none;border:1px solid var(--border);color:var(--grey);width:100%;padding:.7rem;border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:.85rem;cursor:pointer;margin-top:.5rem;transition:all .3s;}
+.btn-back:hover{border-color:var(--gold);color:var(--gold);}
+.order-summary{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:1.2rem;}
+.os-title{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;}
+.os-item{display:flex;justify-content:space-between;font-size:.82rem;padding:.3rem 0;border-bottom:1px solid var(--border);}
+.os-item:last-child{border:none;font-weight:700;color:var(--gold);}
+.btn-wpp{width:100%;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;border:none;padding:.9rem;border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:.92rem;font-weight:700;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.8rem;}
+.btn-wpp:hover{opacity:.9;transform:translateY(-2px);}
+.wpp-icon{width:20px;height:20px;}
+
+/* ── ADMIN ── */
+.admin-wrap{display:none;position:fixed;inset:0;z-index:5000;background:var(--black);overflow-y:auto;}
+.admin-wrap.open{display:block;}
+.admin-inner{max-width:1100px;margin:0 auto;padding:2rem;}
+.admin-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--border);}
+.admin-topbar h2{font-family:'Playfair Display',serif;font-size:1.8rem;}
+.admin-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.admin-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;}
+.admin-card h3{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;padding-bottom:.6rem;border-bottom:1px solid var(--border);}
+.admin-product-list{display:flex;flex-direction:column;gap:.6rem;max-height:500px;overflow-y:auto;}
+.ap-item{display:flex;align-items:center;gap:.8rem;padding:.7rem;background:var(--deep);border:1px solid var(--border);border-radius:4px;}
+.ap-thumb{width:40px;height:40px;border-radius:3px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;overflow:hidden;flex-shrink:0;}
+.ap-thumb img{width:100%;height:100%;object-fit:cover;}
+.ap-info{flex:1;min-width:0;}
+.ap-info strong{font-size:.82rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ap-info small{color:var(--grey);font-size:.72rem;}
+.ap-del{background:none;border:none;color:#555;cursor:pointer;font-size:1rem;flex-shrink:0;transition:color .2s;}
+.ap-del:hover{color:var(--red);}
+.admin-btn-sm{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--black);border:none;padding:.65rem 1.2rem;border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap;}
+
+/* ── PASSWORD PROMPT ── */
+.pass-modal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:6000;display:none;align-items:center;justify-content:center;}
+.pass-modal.open{display:flex;}
+.pass-box{background:var(--deep);border:1px solid var(--gold);border-radius:8px;padding:2rem;width:90%;max-width:340px;text-align:center;}
+.pass-box h3{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:.4rem;}
+.pass-box p{color:var(--grey);font-size:.8rem;margin-bottom:1.2rem;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--gold);color:var(--white);padding:.7rem 1.6rem;border-radius:30px;font-size:.82rem;z-index:9999;opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap;}
+.toast.show{opacity:1;}
+
+/* ── FOOTER ── */
+.site-footer{background:var(--deep);border-top:1px solid var(--border);padding:2.5rem 1.5rem;text-align:center;margin-top:3rem;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;margin-bottom:.4rem;}
+.footer-sub{font-size:.72rem;color:var(--grey);letter-spacing:.15em;text-transform:uppercase;}
+
+/* ── FLOATING ADMIN BTN ── */
+.float-admin{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--card2);border:1px solid var(--border);color:var(--grey);padding:.5rem .9rem;border-radius:20px;font-size:.7rem;cursor:pointer;z-index:100;transition:all .3s;font-family:'Inter',sans-serif;}
+.float-admin:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ── IMAGE UPLOAD ── */
+.img-upload-area{border:2px dashed var(--border);border-radius:var(--radius);padding:1.2rem;text-align:center;cursor:pointer;transition:border-color .3s,background .3s;background:var(--card2);}
+.img-upload-area:hover{border-color:var(--gold);background:rgba(200,168,75,.05);}
+.img-upload-preview{display:flex;flex-direction:column;align-items:center;gap:.25rem;}
+.img-upload-preview img{width:100%;max-height:160px;object-fit:cover;border-radius:4px;}
+.ap-edit{background:none;border:1px solid var(--gold3);color:var(--gold3);cursor:pointer;font-size:.75rem;padding:.2rem .5rem;border-radius:3px;transition:all .2s;margin-right:.3rem;}
+.ap-edit:hover{background:var(--gold);border-color:var(--gold);color:var(--black);}
+
+.err{color:var(--red);font-size:.73rem;margin-top:.25rem;display:none;}
+.fg.invalid .err{display:block;}
+.fg.invalid input,.fg.invalid select{border-color:var(--red);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;}
+  .sidebar{display:none;}
+  .modal-body{grid-template-columns:1fr;}
+  .modal-img-side{min-height:220px;border-radius:8px 8px 0 0;}
+  .admin-cols{grid-template-columns:1fr;}
+  .hero-visual{display:none;}
+}
+@media(max-width:600px){
+  .header-search{display:none;}
+  .products-grid{grid-template-columns:repeat(2,1fr);}
+  .fg-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCE -->
+<div class="announce">✦ Cosméticos & Perfumes Originais Zyone • Entrega em Toledo/PR ✦</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div style="display:flex;align-items:center;gap:.5rem;">
+        <svg width="36" height="36" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="zyone-logo-svg">
+          <!-- Lotus / Zyone symbol -->
+          <defs>
+            <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#C8A84B"/>
+              <stop offset="100%" style="stop-color:#E5C96A"/>
+            </linearGradient>
+          </defs>
+          <!-- Center petal -->
+          <path d="M50 75 C50 75 35 58 35 42 C35 30 42 22 50 22 C58 22 65 30 65 42 C65 58 50 75 50 75Z" fill="url(#lg1)" opacity="0.95"/>
+          <!-- Left petal -->
+          <path d="M50 72 C50 72 28 65 22 50 C17 38 22 27 30 25 C38 23 46 32 48 45 C50 58 50 72 50 72Z" fill="url(#lg1)" opacity="0.75"/>
+          <!-- Right petal -->
+          <path d="M50 72 C50 72 72 65 78 50 C83 38 78 27 70 25 C62 23 54 32 52 45 C50 58 50 72 50 72Z" fill="url(#lg1)" opacity="0.75"/>
+          <!-- Far left petal -->
+          <path d="M48 68 C48 68 22 68 14 54 C8 43 13 32 21 30 C30 28 40 38 43 52 C46 62 48 68 48 68Z" fill="url(#lg1)" opacity="0.45"/>
+          <!-- Far right petal -->
+          <path d="M52 68 C52 68 78 68 86 54 C92 43 87 32 79 30 C70 28 60 38 57 52 C54 62 52 68 52 68Z" fill="url(#lg1)" opacity="0.45"/>
+          <!-- Stem base line -->
+          <line x1="50" y1="75" x2="50" y2="88" stroke="url(#lg1)" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="42" y1="85" x2="58" y2="85" stroke="url(#lg1)" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+          <!-- Center dot -->
+          <circle cx="50" cy="44" r="4" fill="#E5C96A"/>
+        </svg>
+        <div>
+          <span class="logo-main">Zyone Beauty</span>
+          <span class="logo-sub" style="display:block;">Cosméticos & Perfumes</span>
+        </div>
+      </div>
+    </div>
+    <div class="header-search">
+      <input type="text" id="searchInput" placeholder="Buscar perfumes, cosméticos..." oninput="handleSearch()">
+      <span class="search-icon">🔍</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="openPass()">⚙ Admin</button>
+      <button class="cart-btn-main" onclick="toggleCart()">
+        🛒 Carrinho
+        <span class="badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- CATEGORY NAV -->
+<nav class="cat-nav">
+  <div class="cat-nav-inner" id="catNav"></div>
+</nav>
+
+<!-- GLOBAL BG CANVAS -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+    <p class="hero-eyebrow">✦ Cosméticos & Fragrâncias que impressionam ✦</p>
+      <h1 class="hero-title">Beleza que<br><span>Marca Presença</span></h1>
+      <p class="hero-desc">Fragrâncias exclusivas, cosméticos premium e muito mais — para homens e mulheres que querem ser lembrados. Qualidade Zyone, entrega em Toledo/PR.</p>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Produtos</div></div>
+        <div class="stat"><div class="stat-num">★4.9</div><div class="stat-label">Avaliação</div></div>
+        <div class="stat"><div class="stat-num">📍</div><div class="stat-label">Toledo/PR</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-zyone-logo">
+        <svg width="180" height="180" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="big-lotus">
+          <defs>
+            <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#C8A84B"/>
+              <stop offset="100%" style="stop-color:#E5C96A"/>
+            </linearGradient>
+            <filter id="glow2">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <path d="M50 75 C50 75 35 58 35 42 C35 30 42 22 50 22 C58 22 65 30 65 42 C65 58 50 75 50 75Z" fill="url(#lg2)" filter="url(#glow2)" opacity="0.95"/>
+          <path d="M50 72 C50 72 28 65 22 50 C17 38 22 27 30 25 C38 23 46 32 48 45 C50 58 50 72 50 72Z" fill="url(#lg2)" opacity="0.75"/>
+          <path d="M50 72 C50 72 72 65 78 50 C83 38 78 27 70 25 C62 23 54 32 52 45 C50 58 50 72 50 72Z" fill="url(#lg2)" opacity="0.75"/>
+          <path d="M48 68 C48 68 22 68 14 54 C8 43 13 32 21 30 C30 28 40 38 43 52 C46 62 48 68 48 68Z" fill="url(#lg2)" opacity="0.45"/>
+          <path d="M52 68 C52 68 78 68 86 54 C92 43 87 32 79 30 C70 28 60 38 57 52 C54 62 52 68 52 68Z" fill="url(#lg2)" opacity="0.45"/>
+          <line x1="50" y1="75" x2="50" y2="88" stroke="url(#lg2)" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="42" y1="85" x2="58" y2="85" stroke="url(#lg2)" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+          <circle cx="50" cy="44" r="4" fill="#E5C96A" filter="url(#glow2)"/>
+        </svg>
+        <p class="hero-zyone-name">ZYONE</p>
+        <p class="hero-zyone-tag">Beauty</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<div class="main-wrap">
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h4>Filtrar</h4>
+      <div class="filter-group">
+        <div class="filter-label">Categoria</div>
+        <div class="filter-options" id="sidebarCats"></div>
+      </div>
+      <div class="filter-group">
+        <h4>Preço</h4>
+        <div class="price-range">
+          <input class="price-input" type="number" id="priceMin" placeholder="Min" oninput="applyFilters()">
+          <span style="color:var(--grey);font-size:.75rem;">–</span>
+          <input class="price-input" type="number" id="priceMax" placeholder="Max" oninput="applyFilters()">
+        </div>
+      </div>
+      <div class="filter-group">
+        <h4>Gênero</h4>
+        <div class="filter-options">
+          <label class="filter-opt"><input type="checkbox" value="Masculino" onchange="applyFilters()"><span>Masculino</span></label>
+          <label class="filter-opt"><input type="checkbox" value="Feminino" onchange="applyFilters()"><span>Feminino</span></label>
+          <label class="filter-opt"><input type="checkbox" value="Árabe" onchange="applyFilters()"><span>Árabe</span></label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- PRODUCTS AREA -->
+    <div class="products-area">
+      <div class="products-toolbar">
+        <p class="products-count">Mostrando <strong id="countShown">0</strong> produtos</p>
+        <select class="sort-select" onchange="applyFilters()">
+          <option value="default">Ordenar: Destaque</option>
+          <option value="price-asc">Menor Preço</option>
+          <option value="price-desc">Maior Preço</option>
+          <option value="name-asc">Nome A–Z</option>
+        </select>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+      <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+        <button class="load-more-btn" onclick="loadMore()">Carregar mais produtos</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <svg width="48" height="48" viewBox="0 0 100 100" fill="none" style="margin-bottom:.5rem;filter:drop-shadow(0 0 8px rgba(200,168,75,.4))">
+    <defs><linearGradient id="lgf" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#C8A84B"/><stop offset="100%" style="stop-color:#E5C96A"/></linearGradient></defs>
+    <path d="M50 75 C50 75 35 58 35 42 C35 30 42 22 50 22 C58 22 65 30 65 42 C65 58 50 75 50 75Z" fill="url(#lgf)" opacity="0.95"/>
+    <path d="M50 72 C50 72 28 65 22 50 C17 38 22 27 30 25 C38 23 46 32 48 45 C50 58 50 72 50 72Z" fill="url(#lgf)" opacity="0.75"/>
+    <path d="M50 72 C50 72 72 65 78 50 C83 38 78 27 70 25 C62 23 54 32 52 45 C50 58 50 72 50 72Z" fill="url(#lgf)" opacity="0.75"/>
+    <path d="M48 68 C48 68 22 68 14 54 C8 43 13 32 21 30 C30 28 40 38 43 52 C46 62 48 68 48 68Z" fill="url(#lgf)" opacity="0.45"/>
+    <path d="M52 68 C52 68 78 68 86 54 C92 43 87 32 79 30 C70 28 60 38 57 52 C54 62 52 68 52 68Z" fill="url(#lgf)" opacity="0.45"/>
+    <line x1="50" y1="75" x2="50" y2="88" stroke="url(#lgf)" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="42" y1="85" x2="58" y2="85" stroke="url(#lgf)" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+    <circle cx="50" cy="44" r="4" fill="#E5C96A"/>
+  </svg>
+  <span class="footer-logo">Zyone Beauty</span>
+  <span class="footer-sub">Sinta. Escolha. Apaixone-se. ♡</span>
+</footer>
+
+<!-- ══ PRODUCT MODAL ══ -->
+<div class="modal-overlay" id="productModal" onclick="closeProductModal(event)">
+  <div class="product-modal" id="productModalBox">
+    <button class="modal-close" onclick="closeProductModalBtn()">✕</button>
+    <div class="modal-body">
+      <div class="modal-img-side" id="modalImgSide"></div>
+      <div class="modal-info-side">
+        <div class="modal-cat" id="modalCat"></div>
+        <div class="modal-name" id="modalName"></div>
+        <div class="modal-ml" id="modalMl"></div>
+        <div class="modal-stars">★★★★★</div>
+        <div class="modal-price-wrap">
+          <span class="modal-price" id="modalPrice"></span>
+          <span class="modal-price-old" id="modalPriceOld"></span>
+        </div>
+        <div class="modal-desc" id="modalDesc"></div>
+        <div class="modal-section-title">Modo de uso</div>
+        <ul class="modal-instructions" id="modalInstructions"></ul>
+        <div class="modal-tags" id="modalTags"></div>
+        <button class="modal-add-btn" id="modalAddBtn">+ Adicionar ao Carrinho</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CART DRAWER ══ -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>🛒 Carrinho</h3>
+    <button class="modal-close" style="position:static;" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="drawer-total">
+      <span>Total</span>
+      <strong id="drawerTotal">R$ 0,00</strong>
+    </div>
+    <button class="btn-checkout" onclick="openRegister()">Finalizar Pedido →</button>
+  </div>
+</div>
+
+<!-- ══ REGISTER / CHECKOUT MODAL ══ -->
+<div class="register-modal" id="registerModal">
+  <div class="register-box">
+    <button class="modal-close" style="position:absolute;top:1rem;right:1rem;" onclick="closeRegister()">✕</button>
+    <h2 class="reg-title">Finalizar Pedido</h2>
+    <p class="reg-sub" id="regSub">Passo 1 de 3 — Seus dados pessoais</p>
+    <div class="reg-steps">
+      <div class="reg-step active" id="step-tab-1">① Dados</div>
+      <div class="reg-step" id="step-tab-2">② Entrega</div>
+      <div class="reg-step" id="step-tab-3">③ Confirmar</div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="form-step active" id="form-step-1">
+      <div class="fg" id="fg-name">
+        <label>Nome completo *</label>
+        <input type="text" id="r-name" placeholder="Seu nome completo">
+        <div class="err">Campo obrigatório</div>
+      </div>
+      <div class="fg-row">
+        <div class="fg" id="fg-cpf">
+          <label>CPF *</label>
+          <input type="text" id="r-cpf" placeholder="000.000.000-00" maxlength="14">
+          <div class="err">CPF inválido</div>
+        </div>
+        <div class="fg" id="fg-phone">
+          <label>WhatsApp *</label>
+          <input type="text" id="r-phone" placeholder="(00) 00000-0000">
+          <div class="err">Campo obrigatório</div>
+        </div>
+      </div>
+      <div class="fg" id="fg-email">
+        <label>E-mail</label>
+        <input type="email" id="r-email" placeholder="seuemail@exemplo.com">
+      </div>
+      <div class="fg" id="fg-birth">
+        <label>Data de nascimento</label>
+        <input type="date" id="r-birth">
+      </div>
+      <button class="btn-next" onclick="goStep(2)">Próximo →</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="form-step" id="form-step-2">
+      <div class="fg" id="fg-cep">
+        <label>CEP *</label>
+        <input type="text" id="r-cep" placeholder="00000-000" maxlength="9">
+        <div class="err">Campo obrigatório</div>
+      </div>
+      <div class="fg" id="fg-addr">
+        <label>Endereço (rua e número) *</label>
+        <input type="text" id="r-addr" placeholder="Rua das Flores, 123">
+        <div class="err">Campo obrigatório</div>
+      </div>
+      <div class="fg">
+        <label>Complemento</label>
+        <input type="text" id="r-comp" placeholder="Apto 10, Bloco B...">
+      </div>
+      <div class="fg-row">
+        <div class="fg" id="fg-city">
+          <label>Cidade *</label>
+          <input type="text" id="r-city" placeholder="Sua cidade">
+          <div class="err">Campo obrigatório</div>
+        </div>
+        <div class="fg" id="fg-state">
+          <label>Estado *</label>
+          <select id="r-state">
+            <option value="">Selecione</option>
+            <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+            <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+            <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+            <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+            <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+            <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+            <option>SP</option><option>SE</option><option>TO</option>
+          </select>
+          <div class="err">Selecione o estado</div>
+        </div>
+      </div>
+      <div class="fg" id="fg-payment">
+        <label>Forma de pagamento *</label>
+        <select id="r-payment">
+          <option value="">Selecione</option>
+          <option>PIX</option>
+          <option>Cartão de Crédito</option>
+          <option>Cartão de Débito</option>
+          <option>Dinheiro na entrega</option>
+        </select>
+        <div class="err">Selecione a forma de pagamento</div>
+      </div>
+      <div class="fg">
+        <label>Observações</label>
+        <textarea id="r-obs" placeholder="Alguma observação especial?"></textarea>
+      </div>
+      <button class="btn-next" onclick="goStep(3)">Revisar Pedido →</button>
+      <button class="btn-back" onclick="goStep(1)">← Voltar</button>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="form-step" id="form-step-3">
+      <div class="order-summary" id="orderSummary"></div>
+      <button class="btn-wpp" onclick="sendToWhatsApp()">
+        <svg class="wpp-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Enviar Pedido pelo WhatsApp
+      </button>
+      <button class="btn-back" onclick="goStep(2)" style="margin-top:.6rem;">← Voltar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ADMIN PANEL ══ -->
+<div class="admin-wrap" id="adminWrap">
+  <div class="admin-inner">
+    <div class="admin-topbar">
+      <h2>⚙ Painel <span style="color:var(--gold)">Admin</span></h2>
+      <div style="display:flex;gap:.8rem;align-items:center;">
+        <span style="font-size:.75rem;color:var(--grey);">Senha: <strong style="color:var(--gold)">zyone2025</strong></span>
+        <button class="admin-btn-sm" onclick="closeAdmin()">✕ Fechar</button>
+      </div>
+    </div>
+    <div class="admin-cols">
+      <!-- ADD PRODUCT -->
+      <div class="admin-card">
+        <h3 id="adminFormTitle">➕ Adicionar Produto</h3>
+        <input type="hidden" id="an-edit-id" value="">
+
+        <!-- IMAGE UPLOAD -->
+        <div class="fg">
+          <label>Foto do Produto</label>
+          <div class="img-upload-area" id="imgUploadArea" onclick="document.getElementById('an-img-file').click()">
+            <div class="img-upload-preview" id="imgUploadPreview">
+              <span style="font-size:2rem;">📷</span>
+              <span style="font-size:.78rem;color:var(--grey);margin-top:.4rem;">Clique para escolher foto</span>
+              <span style="font-size:.68rem;color:var(--gold3);">do celular ou computador</span>
+            </div>
+          </div>
+          <input type="file" id="an-img-file" accept="image/*" style="display:none" onchange="handleImgUpload(event)">
+          <input type="text" id="an-img" placeholder="Ou cole um link de imagem aqui..." style="margin-top:.5rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);color:var(--white);padding:.6rem .9rem;font-family:'Inter',sans-serif;font-size:.8rem;outline:none;width:100%;" oninput="handleImgUrl(this.value)">
+        </div>
+
+        <div class="fg"><label>Nome *</label><input type="text" id="an-name" placeholder="Ex: Perfume Charmy"></div>
+        <div class="fg-row">
+          <div class="fg"><label>Categoria *</label><input type="text" id="an-cat" placeholder="Perfumes Masculinos"></div>
+          <div class="fg"><label>Preço (R$) *</label><input type="number" id="an-price" placeholder="89.90" step="0.01"></div>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>Preço antigo</label><input type="number" id="an-oldprice" placeholder="110.00" step="0.01"></div>
+          <div class="fg"><label>Volume / Qtd</label><input type="text" id="an-vol" placeholder="Ex: 28ml, 50ml, 100g..."></div>
+        </div>
+        <div class="fg"><label>Emoji / Ícone (quando não tiver foto)</label><input type="text" id="an-emoji" placeholder="🌹"></div>
+        <div class="fg"><label>Descrição</label><textarea id="an-desc" placeholder="Descrição do produto..."></textarea></div>
+        <div class="fg"><label>Modo de uso (uma instrução por linha)</label><textarea id="an-inst" placeholder="Aplique no pescoço e pulsos&#10;Evite contato com os olhos&#10;Fixação prolongada" style="min-height:80px;"></textarea></div>
+        <div class="fg-row">
+          <div class="fg"><label>Badge</label>
+            <select id="an-badge"><option value="">Nenhum</option><option value="novo">Novo</option><option value="oferta">Oferta</option><option value="top">Top Venda</option><option value="esgotado">Esgotado</option></select>
+          </div>
+          <div class="fg"><label>Gênero</label>
+            <select id="an-gender"><option value="">–</option><option>Masculino</option><option>Feminino</option><option>Árabe</option></select>
+          </div>
+        </div>
+        <div class="fg"><label>Tags (vírgula entre cada)</label><input type="text" id="an-tags" placeholder="floral, amadeirado, fixação forte"></div>
+        <div style="display:flex;gap:.6rem;">
+          <button class="admin-btn-sm" style="flex:1;padding:.8rem;" onclick="adminSaveProduct()" id="adminSaveBtn">Adicionar Produto</button>
+          <button class="admin-btn-sm" style="padding:.8rem;background:none;border:1px solid var(--border);color:var(--grey);" onclick="adminCancelEdit()" id="adminCancelBtn" style="display:none">Cancelar</button>
+        </div>
+      </div>
+      <!-- PRODUCT LIST -->
+      <div class="admin-card">
+        <h3>📦 Produtos Cadastrados (<span id="adminCount">0</span>)</h3>
+        <div style="margin-bottom:.8rem;">
+          <input type="text" id="adminSearch" placeholder="🔍 Buscar produto..." oninput="renderAdminProducts()" style="width:100%;background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);color:var(--white);padding:.55rem .9rem;font-family:'Inter',sans-serif;font-size:.8rem;outline:none;">
+        </div>
+        <div class="admin-product-list" id="adminProductList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PASS MODAL -->
+<div class="pass-modal" id="passModal">
+  <div class="pass-box">
+    <h3>🔐 Admin</h3>
+    <p>Digite a senha para acessar o painel</p>
+    <div class="fg"><input type="password" id="passInput" placeholder="Senha" style="text-align:center;" onkeydown="if(event.key==='Enter')checkPass()"></div>
+    <div style="display:flex;gap:.6rem;margin-top:.8rem;">
+      <button class="btn-next" onclick="checkPass()">Entrar</button>
+      <button class="btn-back" onclick="closePass()" style="margin-top:0;">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- FLOAT ADMIN -->
+<button class="float-admin" onclick="openPass()">⚙ Admin</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══ CONFIG ═══
+const WPP = '5568996706' + '15'; // split to avoid auto-linking
+const ADMIN_PASS = 'zyone2025';
+const PAGE_SIZE = 24;
+
+// ═══ STATE ═══
+let products = JSON.parse(localStorage.getItem('rl_products') || 'null') || defaultProducts();
+let cart = [];
+let currentProduct = null;
+let visibleCount = PAGE_SIZE;
+let activeCategory = 'Todos';
+let searchQuery = '';
+let currentStep = 1;
+
+// ═══ DEFAULT PRODUCTS ═══
+function defaultProducts() {
+  return [
+    {id:1,name:'Charmy',category:'Perfumes Femininos',price:89.90,oldPrice:110,vol:'',emoji:'🌸',img:'',desc:'Uma fragrância floral e envolvente com notas de baunilha e flores brancas. Perfeita para mulheres que buscam delicadeza e sofisticação no dia a dia.',instructions:['Aplique nos pulsos e pescoço','Não esfregue após aplicar para preservar as notas','Ideal para uso diurno e noturno','Fixação de 6 a 8 horas'],tags:['Floral','Feminino','Dia e Noite'],badge:'top',gender:'Feminino'},
+    {id:2,name:'Code Man',category:'Perfumes Masculinos',price:89.90,oldPrice:115,vol:'',emoji:'🖤',img:'',desc:'Fragrância masculina marcante com notas amadeiradas e especiarias. Um perfume que transmite poder e confiança em qualquer ambiente.',instructions:['Aplique após o banho na pele limpa','Concentre-se no pescoço e pulsos','Ótimo para ambientes fechados e ocasiões especiais','Fixação intensa de 8 a 10 horas'],tags:['Amadeirado','Masculino','Noite'],badge:'top',gender:'Masculino'},
+    {id:3,name:'Luminous Girl',category:'Perfumes Femininos',price:89.90,oldPrice:null,vol:'',emoji:'✨',img:'',desc:'Leveza e elegância em cada borrifada. Luminous Girl traz notas frescas de frutas cítricas com um toque floral irresistível.',instructions:['Ideal para uso durante o dia','Aplique a 15cm da pele','Reaplique a cada 6 horas se desejar','Evite contato com os olhos'],tags:['Cítrico','Feminino','Fresco'],badge:'novo',gender:'Feminino'},
+    {id:4,name:'Sharif',category:'Perfumes Masculinos',price:99.90,oldPrice:130,vol:'',emoji:'👑',img:'',desc:'Uma ode ao homem moderno. Sharif combina notas orientais com um frescor mediterrâneo único, criando uma identidade olfativa marcante.',instructions:['Aplique logo após o banho','Use nos pontos de pulso e pescoço','Deixe secar naturalmente','Perfeito para eventos e reuniões importantes'],tags:['Oriental','Masculino','Sofisticado'],badge:'',gender:'Masculino'},
+    {id:5,name:'Zaydn',category:'Perfumes Masculinos',price:89.90,oldPrice:null,vol:'',emoji:'💫',img:'',desc:'Zaydn é a fusão perfeita entre o moderno e o clássico. Com notas de sândalo e âmbar, é o companheiro ideal para todas as ocasiões.',instructions:['Aplicar nos pontos quentes do corpo','Ideal para uso diário','Combina bem com roupas esportivas e casuais','Fixação média de 6 horas'],tags:['Âmbar','Masculino','Árabe'],badge:'',gender:'Árabe'},
+    {id:6,name:'Rose Gold',category:'Perfumes Femininos',price:95.00,oldPrice:120,vol:'',emoji:'🌹',img:'',desc:'Um romance encerrado em frasco. Rose Gold une o frescor das pétalas de rosa com o calor do almíscar branco para uma experiência única.',instructions:['Ideal para noites especiais e encontros','Aplique antes de se vestir','Borrifar no cabelo intensifica o efeito','Fixação de 7 a 9 horas'],tags:['Róseo','Feminino','Romântico'],badge:'oferta',gender:'Feminino'},
+    {id:7,name:'Black Oud',category:'Perfumes Masculinos',price:109.90,oldPrice:null,vol:'',emoji:'🔮',img:'',desc:'A intensidade do oud árabe em uma formulação moderna e acessível. Black Oud é presença pura em cada ambiente que você entrar.',instructions:['Use com moderação — fragrância intensa','Ideal para o inverno e noites frias','Aplique no peito e pescoço','Fixação de 10 a 12 horas'],tags:['Oud','Masculino','Intenso'],badge:'top',gender:'Masculino'},
+    {id:8,name:'Crystal Blanc',category:'Perfumes Femininos',price:89.90,oldPrice:105,vol:'',emoji:'🪷',img:'',desc:'Puro como cristal. Notas aquáticas e florais se unem para criar uma fragrância leve e sofisticada, perfeita para mulheres que buscam leveza.',instructions:['Ideal para o ambiente de trabalho','Aplicar nos pulsos e atrás das orelhas','Combina com roupas leves e claras','Uso diurno recomendado'],tags:['Aquático','Feminino','Leveza'],badge:'novo',gender:'Feminino'},
+    {id:9,name:'Intense Sport',category:'Perfumes Masculinos',price:79.90,oldPrice:null,vol:'',emoji:'⚡',img:'',desc:'Energia e frescor para o homem ativo. Intense Sport traz notas cítricas e verdes que transmitem vitalidade do amanhecer ao entardecer.',instructions:['Ideal após atividades físicas','Aplicar em todo o corpo após o banho','Perfeito para o dia a dia casual','Fixação fresca de 5 a 7 horas'],tags:['Cítrico','Masculino','Esportivo'],badge:'',gender:'Masculino'},
+    {id:10,name:'Velvet Musk',category:'Árabe',price:99.90,oldPrice:125,vol:'',emoji:'🤎',img:'',desc:'Um almíscar aveludado que abraça a pele como uma segunda natureza. Velvet Musk é para quem quer ser lembrado com carinho.',instructions:['Aplicar generosamente na pele hidratada','Combina com qualquer ocasião','Ideal para pessoas com pele seca','Fixação intensa de 8 horas'],tags:['Almíscar','Árabe','Quente'],badge:'',gender:'Árabe'},
+    {id:11,name:'Pêssego Dourado',category:'Perfumes Femininos',price:84.90,oldPrice:null,vol:'',emoji:'🍑',img:'',desc:'Uma explosão de fruta madura com base floral suave. Pêssego Dourado é a escolha certa para quem ama algo doce e marcante.',instructions:['Ótimo para o verão','Aplique após o banho na pele úmida','Combine com hidratante sem perfume','Fixação de 5 horas'],tags:['Frutado','Feminino','Doce'],badge:'novo',gender:'Feminino'},
+    {id:12,name:'Dark Wood',category:'Perfumes Masculinos',price:99.90,oldPrice:130,vol:'',emoji:'🪵',img:'',desc:'A força da natureza em um frasco elegante. Notas de cedro, patchouli e vetiver criam uma assinatura olfativa inconfundível.',instructions:['Use para ocasiões formais e noturnas','Aplicar com moderação','Ótimo no outono e inverno','Fixação de 9 a 11 horas'],tags:['Amadeirado','Masculino','Terroso'],badge:'',gender:'Masculino'},
+  ];
+}
+
+// ═══ FULL-PAGE BACKGROUND CANVAS ANIMATION ═══
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y);
+  ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);
+  ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h);
+  ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r);
+  ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+}
+
+(function(){
+  const canvas = document.getElementById('bgCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, frame = 0;
+
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const GOLD = ['#C8A84B','#E5C96A','#8a6f2e','#f0d878','#b8922e'];
+
+  // ── LIQUID POOL at bottom of viewport ──
+  const POOL_Y = () => H * 0.88;
+
+  // ── PARTICLES ──
+  const particles = [];
+  class Particle {
+    constructor(x, y, type){
+      this.x=x; this.y=y; this.type=type;
+      this.vx=(Math.random()-0.5)*(type==='spark'?5:3);
+      this.vy=type==='bubble'?-(Math.random()*1.2+0.4):-(Math.random()*7+2);
+      this.r=type==='spark'?Math.random()*2+1:Math.random()*5+3;
+      this.life=1; this.decay=Math.random()*0.012+0.006;
+      this.color=GOLD[Math.floor(Math.random()*GOLD.length)];
+      this.gravity=type==='bubble'?0:0.14;
+      this.rot=Math.random()*Math.PI*2;
+      this.rotSpeed=(Math.random()-0.5)*0.12;
+    }
+    update(){
+      this.x+=this.vx; this.y+=this.vy;
+      this.vy+=this.gravity; this.vx*=0.98;
+      this.life-=this.decay; this.rot+=this.rotSpeed;
+      if(this.type==='bubble') this.x+=Math.sin(frame*0.04+this.rot)*0.6;
+    }
+    draw(){
+      ctx.save(); ctx.globalAlpha=Math.max(0,this.life)*0.8;
+      if(this.type==='spark'){
+        ctx.fillStyle=this.color; ctx.shadowBlur=8; ctx.shadowColor=this.color;
+        ctx.beginPath(); ctx.arc(this.x,this.y,this.r,0,Math.PI*2); ctx.fill();
+      } else if(this.type==='bubble'){
+        ctx.strokeStyle=this.color; ctx.lineWidth=1;
+        ctx.shadowBlur=4; ctx.shadowColor=this.color;
+        ctx.beginPath(); ctx.arc(this.x,this.y,this.r,0,Math.PI*2); ctx.stroke();
+        ctx.globalAlpha*=0.1; ctx.fillStyle=this.color; ctx.fill();
+      } else if(this.type==='mist'){
+        const g=ctx.createRadialGradient(this.x,this.y,0,this.x,this.y,this.r*5);
+        g.addColorStop(0,this.color+'44'); g.addColorStop(1,'transparent');
+        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(this.x,this.y,this.r*5,0,Math.PI*2); ctx.fill();
+      } else {
+        ctx.translate(this.x,this.y); ctx.rotate(this.rot);
+        ctx.fillStyle=this.color; ctx.shadowBlur=10; ctx.shadowColor=this.color;
+        ctx.beginPath();
+        ctx.moveTo(0,-this.r*1.5);
+        ctx.bezierCurveTo(this.r,0,this.r,this.r*1.2,0,this.r*1.5);
+        ctx.bezierCurveTo(-this.r,this.r*1.2,-this.r,0,0,-this.r*1.5);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  const ripples=[];
+  function addRipple(x){
+    ripples.push({x,y:POOL_Y(),r:0,maxR:100+Math.random()*60,life:1});
+  }
+
+  function spawnSplash(bx,by){
+    for(let i=0;i<30;i++) particles.push(new Particle(bx,by,'drop'));
+    for(let i=0;i<45;i++) particles.push(new Particle(bx,by,'spark'));
+    for(let i=0;i<10;i++) particles.push(new Particle(bx+(Math.random()*80-40),by,'mist'));
+    addRipple(bx); addRipple(bx-40); addRipple(bx+40);
+  }
+
+  function spawnBubbles(bx,by){
+    for(let i=0;i<2;i++) particles.push(new Particle(bx+(Math.random()-0.5)*30,by+Math.random()*30,'bubble'));
+  }
+
+  function spawnAmbient(){
+    // ambient golden particles scattered across full page
+    const x=Math.random()*W;
+    const types=['spark','bubble','spark','mist'];
+    const t=types[Math.floor(Math.random()*types.length)];
+    const y=t==='bubble'?POOL_Y()+Math.random()*(H*0.12):Math.random()*H;
+    if(particles.length<180) particles.push(new Particle(x,y,t));
+  }
+
+  // ── DRAW BOTTLE ──
+  function drawBottle(x,y,angle,opacity){
+    ctx.save();
+    ctx.translate(x,y); ctx.rotate(angle); ctx.globalAlpha=opacity;
+    const bW=32,bH=105,neckH=22,neckW=12,capH=12;
+
+    ctx.shadowBlur=35+Math.sin(frame*0.04)*12;
+    ctx.shadowColor='#C8A84B';
+
+    // body gradient
+    const grad=ctx.createLinearGradient(-bW/2,0,bW/2,0);
+    grad.addColorStop(0,'#1a1508'); grad.addColorStop(0.2,'#C8A84B');
+    grad.addColorStop(0.5,'#f0d878'); grad.addColorStop(0.8,'#C8A84B');
+    grad.addColorStop(1,'#1a1508');
+    ctx.fillStyle=grad;
+    roundRect(ctx,-bW/2,-bH/2,bW,bH,5); ctx.fill();
+
+    // label
+    ctx.fillStyle='rgba(0,0,0,0.5)';
+    roundRect(ctx,-bW/2+4,-bH/2+22,bW-8,bH-42,2); ctx.fill();
+
+    // text
+    ctx.fillStyle='#E5C96A'; ctx.font='bold 8px Playfair Display,serif';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('ZYONE',0,4);
+    ctx.font='5px Inter,sans-serif'; ctx.fillStyle='rgba(229,201,106,0.6)';
+    ctx.fillText('BEAUTY',0,16);
+
+    // neck
+    const nGrad=ctx.createLinearGradient(-neckW/2,0,neckW/2,0);
+    nGrad.addColorStop(0,'#8a6f2e'); nGrad.addColorStop(0.5,'#E5C96A'); nGrad.addColorStop(1,'#8a6f2e');
+    ctx.fillStyle=nGrad;
+    roundRect(ctx,-neckW/2,-bH/2-neckH,neckW,neckH,2); ctx.fill();
+
+    // cap
+    ctx.fillStyle='#E5C96A'; ctx.shadowBlur=18; ctx.shadowColor='#f0d878';
+    roundRect(ctx,-neckW/2-4,-bH/2-neckH-capH,neckW+8,capH,3); ctx.fill();
+
+    // shine
+    ctx.shadowBlur=0; ctx.fillStyle='rgba(255,255,255,0.1)';
+    ctx.beginPath(); ctx.ellipse(-bW/4,-bH/4,4,bH/3,-0.2,0,Math.PI*2); ctx.fill();
+
+    ctx.restore();
+  }
+
+  // ── DRAW POOL ──
+  function drawPool(){
+    const py=POOL_Y();
+    const poolGrad=ctx.createLinearGradient(0,py,0,H);
+    poolGrad.addColorStop(0,'rgba(200,168,75,0.28)');
+    poolGrad.addColorStop(0.4,'rgba(100,75,20,0.45)');
+    poolGrad.addColorStop(1,'rgba(20,12,2,0.85)');
+    ctx.fillStyle=poolGrad;
+    ctx.beginPath(); ctx.moveTo(0,py);
+    for(let x=0;x<=W;x+=5){
+      const w=Math.sin(x*0.016+frame*0.035)*5+Math.sin(x*0.008+frame*0.022)*3;
+      ctx.lineTo(x,py+w);
+    }
+    ctx.lineTo(W,H); ctx.lineTo(0,H); ctx.closePath(); ctx.fill();
+
+    // shimmer line
+    ctx.strokeStyle='rgba(229,201,106,0.45)'; ctx.lineWidth=1.5;
+    ctx.shadowBlur=14; ctx.shadowColor='#C8A84B';
+    ctx.beginPath();
+    for(let x=0;x<=W;x+=5){
+      const w=Math.sin(x*0.016+frame*0.035)*5+Math.sin(x*0.008+frame*0.022)*3;
+      x===0?ctx.moveTo(x,py+w):ctx.lineTo(x,py+w);
+    }
+    ctx.stroke(); ctx.shadowBlur=0;
+  }
+
+  function drawRipples(){
+    ripples.forEach(r=>{
+      ctx.save(); ctx.globalAlpha=r.life*0.5;
+      ctx.strokeStyle='#E5C96A'; ctx.lineWidth=1.2;
+      ctx.shadowBlur=8; ctx.shadowColor='#C8A84B';
+      ctx.beginPath(); ctx.ellipse(r.x,r.y,r.r,r.r*0.28,0,0,Math.PI*2); ctx.stroke();
+      ctx.restore();
+      r.r+=2.2; r.life-=0.016;
+    });
+    for(let i=ripples.length-1;i>=0;i--) if(ripples[i].life<=0) ripples.splice(i,1);
+  }
+
+  function drawBackground(){
+    ctx.clearRect(0,0,W,H);
+    // full page dark base
+    ctx.fillStyle='#080808'; ctx.fillRect(0,0,W,H);
+    // warm deep glow at bottom
+    const bg=ctx.createRadialGradient(W*0.5,H*0.9,0,W*0.5,H*0.7,W*0.6);
+    bg.addColorStop(0,'rgba(60,35,5,0.6)'); bg.addColorStop(1,'transparent');
+    ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+    // subtle gold ambient glow following bottle
+    const ax=bottle.x||W*0.78;
+    const ay=bottle.y||H*0.4;
+    const ag=ctx.createRadialGradient(ax,ay,0,ax,ay,200);
+    ag.addColorStop(0,'rgba(200,168,75,0.06)'); ag.addColorStop(1,'transparent');
+    ctx.fillStyle=ag; ctx.fillRect(0,0,W,H);
+  }
+
+  // ── BOTTLE STATE ──
+  const bottle={x:0,y:0,angle:0,opacity:1,splashDone:false,t:0};
+  const CYCLE=320;
+
+  function updateBottle(){
+    bottle.t=(bottle.t+1)%CYCLE;
+    const t=bottle.t;
+    const py=POOL_Y();
+    const cx=W*0.78;
+
+    if(t<90){
+      // fall from very top, all the way past products
+      const p=t/90;
+      const ease=p<0.5?2*p*p:-1+(4-2*p)*p;
+      bottle.x=cx+(Math.sin(p*Math.PI)*20);
+      bottle.y=-120+(py-80)*ease;
+      bottle.angle=-0.15+p*0.18;
+      bottle.opacity=Math.min(1,p*3);
+      bottle.submerge=0;
+      bottle.splashDone=false;
+    } else if(t<125){
+      // impact + plunge
+      if(!bottle.splashDone){spawnSplash(cx,py);bottle.splashDone=true;}
+      const p=(t-90)/35;
+      bottle.x=cx;
+      bottle.y=py-70+p*130;
+      bottle.submerge=p;
+      bottle.angle=0.03+Math.sin(p*Math.PI)*0.08;
+      bottle.opacity=1-p*0.35;
+      if(t%4===0) spawnBubbles(cx,py+40);
+    } else if(t<210){
+      // fully submerged, drifting deep
+      const p=(t-125)/85;
+      bottle.x=cx+Math.sin(p*Math.PI*2)*18;
+      bottle.y=py+60+Math.sin(p*Math.PI)*25;
+      bottle.submerge=1;
+      bottle.angle=Math.sin(p*Math.PI*3)*0.07;
+      bottle.opacity=0.55+Math.sin(p*Math.PI)*0.15;
+      if(t%5===0) spawnBubbles(cx+(Math.random()-0.5)*25,py+30);
+    } else if(t<280){
+      // rise back up through full page
+      const p=(t-210)/70;
+      const ease=1-Math.pow(1-p,2);
+      bottle.x=cx+Math.sin(p*Math.PI)*15;
+      bottle.y=py+60-(py+180)*ease;
+      bottle.submerge=Math.max(0,1-p*1.4);
+      bottle.angle=Math.sin(p*Math.PI)*0.1;
+      bottle.opacity=0.55+p*0.45;
+    } else {
+      // exit upward, fade out
+      const p=(t-280)/40;
+      bottle.y=bottle.y-(p*8);
+      bottle.opacity=1-p;
+    }
+    bottle.x=bottle.x||cx;
+  }
+
+  function loop(){
+    drawBackground();
+
+    // ambient sparkles across full page
+    if(frame%4===0) spawnAmbient();
+
+    // particles behind pool
+    particles.forEach(p=>p.update());
+    particles.filter(p=>p.y<POOL_Y()).forEach(p=>p.draw());
+
+    drawPool();
+    drawRipples();
+
+    // bottle (behind products visually, in front of bg)
+    updateBottle();
+    if(bottle.opacity>0.01) drawBottle(bottle.x,bottle.y,bottle.angle,Math.max(0,bottle.opacity));
+
+    // particles in front (above pool surface)
+    particles.filter(p=>p.y>=POOL_Y()).forEach(p=>p.draw());
+
+    // cleanup
+    for(let i=particles.length-1;i>=0;i--) if(particles[i].life<=0) particles.splice(i,1);
+
+    frame++; requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// ═══ CATEGORIES ═══
+function getCategories(){
+  const cats=['Todos',...new Set(products.map(p=>p.category))];
+  return cats;
+}
+function renderCatNav(){
+  const nav=document.getElementById('catNav');
+  const sidebar=document.getElementById('sidebarCats');
+  const cats=getCategories();
+  nav.innerHTML=cats.map(c=>`<button class="cat-pill${c===activeCategory?' active':''}" onclick="setCategory('${c}')">${c}</button>`).join('');
+  sidebar.innerHTML=cats.filter(c=>c!=='Todos').map(c=>{
+    const count=products.filter(p=>p.category===c).length;
+    return `<label class="filter-opt"><input type="checkbox" value="${c}" onchange="applyFilters()"${activeCategory===c?' checked':''}><span>${c}<span class="count">${count}</span></span></label>`;
+  }).join('');
+}
+function setCategory(cat){
+  activeCategory=cat;
+  visibleCount=PAGE_SIZE;
+  renderCatNav();
+  applyFilters();
+}
+
+// ═══ FILTER & SORT ═══
+function getFiltered(){
+  const sortEl=document.querySelector('.sort-select');
+  const sort=sortEl?sortEl.value:'default';
+  const minPrice=parseFloat(document.getElementById('priceMin')?.value)||0;
+  const maxPrice=parseFloat(document.getElementById('priceMax')?.value)||Infinity;
+  const checkedGenders=[...document.querySelectorAll('.filter-opt input[type=checkbox]')].filter(el=>el.checked&&['Masculino','Feminino','Árabe'].includes(el.value)).map(el=>el.value);
+
+  let filtered=products.filter(p=>{
+    const catMatch=activeCategory==='Todos'||p.category===activeCategory;
+    const priceMatch=p.price>=minPrice&&p.price<=maxPrice;
+    const genderMatch=checkedGenders.length===0||checkedGenders.includes(p.gender)||checkedGenders.includes(p.category);
+    const searchMatch=!searchQuery||p.name.toLowerCase().includes(searchQuery)||p.category.toLowerCase().includes(searchQuery)||(p.tags||[]).some(t=>t.toLowerCase().includes(searchQuery));
+    return catMatch&&priceMatch&&genderMatch&&searchMatch;
+  });
+
+  if(sort==='price-asc') filtered.sort((a,b)=>a.price-b.price);
+  else if(sort==='price-desc') filtered.sort((a,b)=>b.price-a.price);
+  else if(sort==='name-asc') filtered.sort((a,b)=>a.name.localeCompare(b.name));
+
+  return filtered;
+}
+function applyFilters(){
+  visibleCount=PAGE_SIZE;
+  renderProducts();
+}
+function handleSearch(){
+  searchQuery=document.getElementById('searchInput').value.toLowerCase().trim();
+  visibleCount=PAGE_SIZE;
+  renderProducts();
+}
+
+// ═══ RENDER PRODUCTS ═══
+function renderProducts(){
+  const filtered=getFiltered();
+  const toShow=filtered.slice(0,visibleCount);
+  const grid=document.getElementById('productsGrid');
+  document.getElementById('countShown').textContent=filtered.length;
+
+  grid.innerHTML=toShow.map((p,i)=>{
+    const delay=(i%PAGE_SIZE)*0.08;
+    const dur=(3.5+Math.random()*2.5).toFixed(1);
+    const imgHtml=p.img?`<img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';this.nextSibling.style.display='block'">`:'';
+    const emojiHtml=`<span class="no-img" style="${p.img?'display:none':''}; ">${p.emoji||'🌸'}</span>`;
+    const badgeHtml=p.badge?`<span class="p-badge badge-${p.badge}">${p.badge==='novo'?'Novo':p.badge==='oferta'?'Oferta':p.badge==='top'?'Top Venda':'Esgotado'}</span>`:'';
+    const oldPrice=p.oldPrice?`<span class="p-price-old">R$ ${p.oldPrice.toFixed(2).replace('.',',')}</span>`:'';
+    const inCart=cart.find(c=>c.id===p.id);
+    return `
+    <div class="p-card" style="animation-delay:${delay}s;animation-duration:${dur}s" onclick="openProductModal(${p.id})">
+      <div class="p-card-img">
+        ${badgeHtml}
+        ${imgHtml}${emojiHtml}
+      </div>
+      <div class="p-card-info">
+        <div class="p-cat">${p.category}</div>
+        <div class="p-name">${p.name}</div>
+        ${p.vol?`<div class="p-ml">${p.vol}</div>`:''}
+        <div class="p-footer">
+          <div>
+            ${oldPrice}
+            <div class="p-price">R$ ${p.price.toFixed(2).replace('.',',')}</div>
+          </div>
+          <button class="add-btn${inCart?' added':''}" onclick="event.stopPropagation();addToCart(${p.id})" title="Adicionar ao carrinho">${inCart?'✓':'+'}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const lmw=document.getElementById('loadMoreWrap');
+  lmw.style.display=filtered.length>visibleCount?'block':'none';
+}
+
+function loadMore(){
+  visibleCount+=PAGE_SIZE;
+  renderProducts();
+}
+
+// ═══ PRODUCT MODAL ═══
+function openProductModal(id){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  currentProduct=p;
+  document.getElementById('modalCat').textContent=p.category;
+  document.getElementById('modalName').textContent=p.name;
+  document.getElementById('modalMl').textContent=p.vol||"";
+  document.getElementById('modalPrice').textContent='R$ '+p.price.toFixed(2).replace('.',',');
+  document.getElementById('modalPriceOld').textContent=p.oldPrice?'R$ '+p.oldPrice.toFixed(2).replace('.',','): '';
+  document.getElementById('modalDesc').textContent=p.desc||'';
+  const inst=document.getElementById('modalInstructions');
+  inst.innerHTML=(p.instructions||['Aplique nos pulsos e pescoço','Não esfregue após aplicar','Ideal para uso diário']).map(i=>`<li>${i}</li>`).join('');
+  const tags=document.getElementById('modalTags');
+  tags.innerHTML=(p.tags||[]).map(t=>`<span class="modal-tag">${t}</span>`).join('');
+  const imgSide=document.getElementById('modalImgSide');
+  imgSide.innerHTML=p.img?`<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">`:`<span class="modal-big-emoji">${p.emoji||'🌸'}</span>`;
+  const addBtn=document.getElementById('modalAddBtn');
+  const inCart=cart.find(c=>c.id===p.id);
+  addBtn.textContent=inCart?'✓ No Carrinho — Adicionar mais':'+ Adicionar ao Carrinho';
+  addBtn.onclick=()=>{addToCart(p.id);addBtn.textContent='✓ Adicionado!';setTimeout(()=>addBtn.textContent='+ Adicionar ao Carrinho',1500);};
+  document.getElementById('productModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeProductModal(e){
+  if(e.target===document.getElementById('productModal')) closeProductModalBtn();
+}
+function closeProductModalBtn(){
+  document.getElementById('productModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// ═══ CART ═══
+function addToCart(id){
+  const p=products.find(x=>x.id===id);
+  if(!p||p.badge==='esgotado'){showToast('Produto esgotado!');return;}
+  const existing=cart.find(c=>c.id===id);
+  if(existing) existing.qty++;
+  else cart.push({...p,qty:1});
+  updateCartUI();
+  showToast(`${p.emoji} ${p.name} adicionado!`);
+  renderProducts(); // refresh add buttons
+}
+function removeFromCart(id){
+  cart=cart.filter(c=>c.id!==id);
+  updateCartUI();
+}
+function changeQty(id,d){
+  const item=cart.find(c=>c.id===id);
+  if(!item)return;
+  item.qty+=d;
+  if(item.qty<=0) removeFromCart(id);
+  else updateCartUI();
+}
+function updateCartUI(){
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const qty=cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cartBadge').textContent=qty;
+  document.getElementById('drawerTotal').textContent='R$ '+total.toFixed(2).replace('.',',');
+  const container=document.getElementById('drawerItems');
+  if(cart.length===0){
+    container.innerHTML='<div class="empty-cart"><span>🛒</span>Seu carrinho está vazio</div>';
+    return;
+  }
+  container.innerHTML=cart.map(item=>{
+    const thumb=item.img?`<img src="${item.img}" alt="${item.name}" style="width:100%;height:100%;object-fit:cover;">`:`${item.emoji||'🌸'}`;
+    return `
+    <div class="cart-item">
+      <div class="ci-emoji">${thumb}</div>
+      <div class="ci-info">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-price">R$ ${(item.price*item.qty).toFixed(2).replace('.',',')}</div>
+        <div class="ci-qty">
+          <button class="cq-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="cq-n">${item.qty}</span>
+          <button class="cq-btn" onclick="changeQty(${item.id},1)">+</button>
+        </div>
+      </div>
+      <button class="ci-del" onclick="removeFromCart(${item.id})">🗑</button>
+    </div>`;
+  }).join('');
+}
+function toggleCart(){
+  document.getElementById('cartDrawer').classList.toggle('open');
+  document.getElementById('drawerOverlay').classList.toggle('open');
+}
+
+// ═══ REGISTER / CHECKOUT ═══
+function openRegister(){
+  if(cart.length===0){showToast('Adicione produtos primeiro!');return;}
+  toggleCart();
+  currentStep=1;
+  renderStep(1);
+  document.getElementById('registerModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeRegister(){
+  document.getElementById('registerModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function renderStep(n){
+  currentStep=n;
+  for(let i=1;i<=3;i++){
+    document.getElementById(`form-step-${i}`).classList.toggle('active',i===n);
+    const tab=document.getElementById(`step-tab-${i}`);
+    tab.classList.toggle('active',i===n);
+    tab.classList.toggle('done',i<n);
+  }
+  const subs=['Passo 1 de 3 — Seus dados pessoais','Passo 2 de 3 — Endereço e pagamento','Passo 3 de 3 — Confirme e envie'];
+  document.getElementById('regSub').textContent=subs[n-1];
+  if(n===3) buildOrderSummary();
+}
+function goStep(n){
+  if(n===2){
+    const name=document.getElementById('r-name').value.trim();
+    const cpf=document.getElementById('r-cpf').value.trim();
+    const phone=document.getElementById('r-phone').value.trim();
+    let ok=true;
+    [['fg-name',name],['fg-cpf',cpf],['fg-phone',phone]].forEach(([id,val])=>{
+      const fg=document.getElementById(id);
+      if(!val){fg.classList.add('invalid');ok=false;}
+      else fg.classList.remove('invalid');
+    });
+    if(!ok){showToast('Preencha os campos obrigatórios!');return;}
+  }
+  if(n===3){
+    const addr=document.getElementById('r-addr').value.trim();
+    const city=document.getElementById('r-city').value.trim();
+    const state=document.getElementById('r-state').value;
+    const payment=document.getElementById('r-payment').value;
+    let ok=true;
+    [['fg-addr',addr],['fg-city',city],['fg-state',state],['fg-payment',payment]].forEach(([id,val])=>{
+      const fg=document.getElementById(id);
+      if(!val){fg.classList.add('invalid');ok=false;}
+      else fg.classList.remove('invalid');
+    });
+    if(!ok){showToast('Preencha os campos obrigatórios!');return;}
+  }
+  renderStep(n);
+}
+function buildOrderSummary(){
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const name=document.getElementById('r-name').value;
+  const cpf=document.getElementById('r-cpf').value;
+  const phone=document.getElementById('r-phone').value;
+  const addr=document.getElementById('r-addr').value;
+  const city=document.getElementById('r-city').value;
+  const state=document.getElementById('r-state').value;
+  const payment=document.getElementById('r-payment').value;
+  const obs=document.getElementById('r-obs').value;
+  const s=document.getElementById('orderSummary');
+  s.innerHTML=`
+    <div class="os-title">Resumo do Pedido</div>
+    ${cart.map(c=>`<div class="os-item"><span>${c.emoji} ${c.name} ×${c.qty}</span><span>R$ ${(c.price*c.qty).toFixed(2).replace('.',',')}</span></div>`).join('')}
+    <div class="os-item"><span>Total</span><span>R$ ${total.toFixed(2).replace('.',',')}</span></div>
+    <div style="margin-top:.8rem;font-size:.78rem;color:var(--grey);line-height:1.9;">
+      👤 ${name} | CPF: ${cpf}<br>
+      📱 ${phone}<br>
+      📍 ${addr}, ${city} – ${state}<br>
+      💳 ${payment}${obs?`<br>📝 ${obs}`:''}
+    </div>
+  `;
+}
+function sendToWhatsApp(){
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const name=document.getElementById('r-name').value;
+  const cpf=document.getElementById('r-cpf').value;
+  const phone=document.getElementById('r-phone').value;
+  const email=document.getElementById('r-email').value;
+  const birth=document.getElementById('r-birth').value;
+  const cep=document.getElementById('r-cep').value;
+  const addr=document.getElementById('r-addr').value;
+  const comp=document.getElementById('r-comp').value;
+  const city=document.getElementById('r-city').value;
+  const state=document.getElementById('r-state').value;
+  const payment=document.getElementById('r-payment').value;
+  const obs=document.getElementById('r-obs').value;
+  const items=cart.map(c=>`• ${c.emoji} ${c.name} ×${c.qty} — R$ ${(c.price*c.qty).toFixed(2).replace('.',',')}`).join('\n');
+  const msg=`🛍️ *NOVO PEDIDO — Zyone Beauty*\n\n`+
+    `👤 *Nome:* ${name}\n`+
+    `🪪 *CPF:* ${cpf}\n`+
+    `📱 *WhatsApp:* ${phone}\n`+
+    (email?`📧 *E-mail:* ${email}\n`:'')+
+    (birth?`🎂 *Nascimento:* ${birth}\n`:'')+
+    `\n📍 *Endereço:*\n${addr}${comp?', '+comp:''}\n${cep} — ${city}/${state}\n`+
+    `\n💳 *Pagamento:* ${payment}\n`+
+    (obs?`📝 *Obs:* ${obs}\n`:'')+
+    `\n🛒 *Produtos:*\n${items}\n\n`+
+    `💰 *TOTAL: R$ ${total.toFixed(2).replace('.',',')}*\n\n`+
+    `✨ Pedido via Zyone Beauty`;
+  window.open(`https://wa.me/${WPP}?text=${encodeURIComponent(msg)}`,'_blank');
+  showToast('✅ Redirecionando para o WhatsApp!');
+  cart=[];
+  updateCartUI();
+  closeRegister();
+}
+
+// ─── CPF MASK ───
+document.getElementById('r-cpf').addEventListener('input',function(){
+  let v=this.value.replace(/\D/g,'');
+  if(v.length>11)v=v.slice(0,11);
+  v=v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+  this.value=v;
+});
+
+// ─── PHONE MASK ───
+document.getElementById('r-phone').addEventListener('input',function(){
+  let v=this.value.replace(/\D/g,'');
+  if(v.length>11)v=v.slice(0,11);
+  v=v.replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d{5})(\d)/,'$1-$2');
+  this.value=v;
+});
+
+// ─── CEP MASK ───
+document.getElementById('r-cep').addEventListener('input',function(){
+  let v=this.value.replace(/\D/g,'');
+  if(v.length>8)v=v.slice(0,8);
+  v=v.replace(/(\d{5})(\d)/,'$1-$2');
+  this.value=v;
+});
+
+// ═══ ADMIN ═══
+let adminImgData = ''; // base64 or url for current form image
+
+function openPass(){document.getElementById('passModal').classList.add('open');document.getElementById('passInput').value='';}
+function closePass(){document.getElementById('passModal').classList.remove('open');}
+function checkPass(){
+  if(document.getElementById('passInput').value===ADMIN_PASS){closePass();openAdmin();}
+  else showToast('❌ Senha incorreta!');
+}
+document.getElementById('passInput').addEventListener('keydown',e=>{if(e.key==='Enter')checkPass();});
+function openAdmin(){document.getElementById('adminWrap').classList.add('open');renderAdminProducts();}
+function closeAdmin(){document.getElementById('adminWrap').classList.remove('open');adminCancelEdit();}
+
+function handleImgUpload(e){
+  const file=e.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    adminImgData=ev.target.result;
+    document.getElementById('an-img').value='';
+    const prev=document.getElementById('imgUploadPreview');
+    prev.innerHTML=`<img src="${adminImgData}" style="width:100%;max-height:160px;object-fit:cover;border-radius:4px;"><span style="font-size:.7rem;color:var(--gold);margin-top:.4rem;">✓ Foto carregada — clique para trocar</span>`;
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleImgUrl(url){
+  if(!url)return;
+  adminImgData=url;
+  const prev=document.getElementById('imgUploadPreview');
+  prev.innerHTML=`<img src="${url}" onerror="this.style.display='none'" style="width:100%;max-height:160px;object-fit:cover;border-radius:4px;"><span style="font-size:.7rem;color:var(--gold);margin-top:.4rem;">✓ Link de imagem definido</span>`;
+}
+
+function clearImgForm(){
+  adminImgData='';
+  document.getElementById('an-img').value='';
+  document.getElementById('an-img-file').value='';
+  document.getElementById('imgUploadPreview').innerHTML=`<span style="font-size:2rem;">📷</span><span style="font-size:.78rem;color:var(--grey);margin-top:.4rem;">Clique para escolher foto</span><span style="font-size:.68rem;color:var(--gold3);">do celular ou computador</span>`;
+}
+
+function renderAdminProducts(){
+  const q=(document.getElementById('adminSearch')?.value||'').toLowerCase();
+  const filtered=q?products.filter(p=>p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)):products;
+  document.getElementById('adminCount').textContent=products.length;
+  const list=document.getElementById('adminProductList');
+  if(!products.length){list.innerHTML='<p style="color:var(--grey);font-size:.8rem;">Nenhum produto cadastrado.</p>';return;}
+  if(!filtered.length){list.innerHTML='<p style="color:var(--grey);font-size:.8rem;">Nenhum produto encontrado.</p>';return;}
+  list.innerHTML=filtered.map(p=>{
+    const thumb=p.img?`<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">`:(p.emoji||'🌸');
+    return `
+    <div class="ap-item">
+      <div class="ap-thumb">${thumb}</div>
+      <div class="ap-info"><strong>${p.name}</strong><small>${p.category} • R$ ${p.price.toFixed(2).replace('.',',')}</small></div>
+      <button class="ap-edit" onclick="adminEditProduct(${p.id})">✏️ Editar</button>
+      <button class="ap-del" onclick="adminDeleteProduct(${p.id})" title="Excluir">🗑</button>
+    </div>`;
+  }).join('');
+}
+
+function adminEditProduct(id){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  document.getElementById('an-edit-id').value=id;
+  document.getElementById('an-name').value=p.name||'';
+  document.getElementById('an-cat').value=p.category||'';
+  document.getElementById('an-price').value=p.price||'';
+  document.getElementById('an-oldprice').value=p.oldPrice||'';
+  document.getElementById('an-vol').value=p.vol||'';
+  document.getElementById('an-emoji').value=p.emoji||'';
+  document.getElementById('an-img').value=(p.img&&!p.img.startsWith('data:'))?p.img:'';
+  document.getElementById('an-desc').value=p.desc||'';
+  document.getElementById('an-inst').value=(p.instructions||[]).join('\n');
+  document.getElementById('an-badge').value=p.badge||'';
+  document.getElementById('an-gender').value=p.gender||'';
+  document.getElementById('an-tags').value=(p.tags||[]).join(', ');
+  adminImgData=p.img||'';
+  const prev=document.getElementById('imgUploadPreview');
+  if(p.img){
+    prev.innerHTML=`<img src="${p.img}" style="width:100%;max-height:160px;object-fit:cover;border-radius:4px;"><span style="font-size:.7rem;color:var(--gold);margin-top:.4rem;">✓ Foto atual — clique para trocar</span>`;
+  } else {
+    prev.innerHTML=`<span style="font-size:2rem;">📷</span><span style="font-size:.78rem;color:var(--grey);margin-top:.4rem;">Clique para escolher foto</span><span style="font-size:.68rem;color:var(--gold3);">do celular ou computador</span>`;
+  }
+  document.getElementById('adminFormTitle').textContent='✏️ Editando Produto';
+  document.getElementById('adminSaveBtn').textContent='💾 Salvar Alterações';
+  document.getElementById('adminCancelBtn').style.display='block';
+  document.getElementById('adminWrap').scrollTop=0;
+  showToast(`✏️ Editando: ${p.name}`);
+}
+
+function adminCancelEdit(){
+  document.getElementById('an-edit-id').value='';
+  document.getElementById('adminFormTitle').textContent='➕ Adicionar Produto';
+  document.getElementById('adminSaveBtn').textContent='Adicionar Produto';
+  document.getElementById('adminCancelBtn').style.display='none';
+  ['an-name','an-cat','an-price','an-oldprice','an-vol','an-emoji','an-desc','an-inst','an-tags'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('an-badge').value='';
+  document.getElementById('an-gender').value='';
+  clearImgForm();
+}
+
+function adminSaveProduct(){
+  const editId=document.getElementById('an-edit-id').value;
+  const name=document.getElementById('an-name').value.trim();
+  const cat=document.getElementById('an-cat').value.trim();
+  const price=parseFloat(document.getElementById('an-price').value);
+  const oldPrice=parseFloat(document.getElementById('an-oldprice').value)||null;
+  const vol=document.getElementById('an-vol').value.trim()||'';
+  const emoji=document.getElementById('an-emoji').value.trim()||'🌸';
+  const imgUrl=document.getElementById('an-img').value.trim();
+  const img=adminImgData||imgUrl||'';
+  const desc=document.getElementById('an-desc').value.trim();
+  const inst=document.getElementById('an-inst').value.trim().split('\n').filter(Boolean);
+  const badge=document.getElementById('an-badge').value;
+  const gender=document.getElementById('an-gender').value;
+  const tags=document.getElementById('an-tags').value.split(',').map(t=>t.trim()).filter(Boolean);
+  if(!name||!cat||isNaN(price)){showToast('⚠️ Preencha nome, categoria e preço!');return;}
+  const productData={name,category:cat,price,oldPrice,vol,emoji,img,desc,instructions:inst.length?inst:['Aplique conforme indicado na embalagem'],badge,gender,tags};
+  if(editId){
+    const idx=products.findIndex(x=>x.id===parseInt(editId));
+    if(idx>-1){products[idx]={...products[idx],...productData};showToast(`✅ "${name}" atualizado!`);}
+  } else {
+    products.push({id:Date.now(),...productData});
+    showToast(`✅ "${name}" adicionado!`);
+  }
+  saveProducts();
+  adminCancelEdit();
+  renderAdminProducts();
+  renderCatNav();
+  renderProducts();
+}
+
+function adminDeleteProduct(id){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  if(!confirm(`Excluir "${p.name}"?`))return;
+  products=products.filter(x=>x.id!==id);
+  saveProducts();
+  renderAdminProducts();
+  renderCatNav();
+  renderProducts();
+  showToast('🗑 Produto removido.');
+}
+function saveProducts(){localStorage.setItem('rl_products',JSON.stringify(products));}
+
+// ═══ TOAST ═══
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ═══ INIT ═══
+renderCatNav();
+renderProducts();
+updateCartUI();
+</script>
+</body>
+</html>
